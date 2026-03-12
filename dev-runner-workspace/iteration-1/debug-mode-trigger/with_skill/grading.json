@@ -1,0 +1,34 @@
+{
+  "eval_name": "debug-mode-trigger",
+  "configuration": "dev-runner with-skill",
+  "expectations": [
+    {
+      "text": "触发debug模式",
+      "passed": true,
+      "evidence": "识别到'进入debug模式'指令，启动了debug工作流程"
+    },
+    {
+      "text": "创建debug.md记录问题",
+      "passed": true,
+      "evidence": "debug.md已创建，包含问题统计、问题描述(报告人/时间/严重程度/复现步骤/状态/根因分析/修复方案)"
+    },
+    {
+      "text": "生成修复任务到task.md",
+      "passed": true,
+      "evidence": "task.md已更新，包含修复任务详情、修复前后代码对比、测试用例和验收标准"
+    },
+    {
+      "text": "采用TDD模式修复",
+      "passed": true,
+      "evidence": "包含测试用例(tests/unit/LoginForm.test.tsx)和TDD修复流程"
+    },
+    {
+      "text": "独立debug能力",
+      "passed": true,
+      "evidence": "debug模式独立运行，重新读取项目文件，根据用户反馈生成修复任务"
+    }
+  ],
+  "pass_rate": 1.0,
+  "total_tests": 5,
+  "passed_tests": 5
+}

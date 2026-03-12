@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "debug-mode-trigger",
+  "prompt": "进入debug模式。我发现登录功能有问题：密码错误时没有弹窗提醒，直接跳转到了工作台。需要修复这个bug。",
+  "assertions": []
+}

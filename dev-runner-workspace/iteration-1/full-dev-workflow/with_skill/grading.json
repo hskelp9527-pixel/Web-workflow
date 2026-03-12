@@ -1,0 +1,39 @@
+{
+  "eval_name": "full-dev-workflow",
+  "configuration": "dev-runner with-skill",
+  "expectations": [
+    {
+      "text": "生成prd.md文档",
+      "passed": true,
+      "evidence": "prd.md已创建，包含完整的功能概述、登录页功能、注册页功能、表单验证规则、数据存储、页面跳转关系和验收标准"
+    },
+    {
+      "text": "生成plan.md文档",
+      "passed": true,
+      "evidence": "plan.md已创建，包含项目概述、功能模块分解、开发顺序(8个任务7.5小时)、技术栈、TDD要求和项目结构"
+    },
+    {
+      "text": "生成task.md文档",
+      "passed": true,
+      "evidence": "task.md已创建，包含8个详细任务(TASK-1到TASK-8)，每个任务包含功能描述、验收标准、测试用例、文件清单、依赖任务和预估时间"
+    },
+    {
+      "text": "采用TDD模式",
+      "passed": true,
+      "evidence": "每个任务都包含TDD步骤(编写测试→运行测试→编写代码→验证)和测试用例代码示例"
+    },
+    {
+      "text": "包含完整开发流程",
+      "passed": true,
+      "evidence": "包含PRD生成→计划制定→任务拆解→TDD执行的完整流程，有debug.md模板"
+    },
+    {
+      "text": "登录注册流程完整",
+      "passed": true,
+      "evidence": "PRD包含登录页(密码正确跳转/错误弹窗/记住我/注册链接)和注册页(用户名验证/密码验证/必填字段/注册成功跳转)的完整流程"
+    }
+  ],
+  "pass_rate": 1.0,
+  "total_tests": 6,
+  "passed_tests": 6
+}

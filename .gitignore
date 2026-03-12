@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Windows
+NUL
+Thumbs.db
+Desktop.ini
+
+# Embedded repos
+Jl/
+Tcs/
+jimeng*/
+langgraph-lab/
+public/

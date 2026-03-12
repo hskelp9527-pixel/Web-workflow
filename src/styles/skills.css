@@ -1,0 +1,188 @@
+/* ========================================
+   技能特长页面样式
+   ======================================== */
+
+.skills {
+  min-height: calc(100vh - 80px);
+  padding: var(--space-12) var(--space-4);
+}
+
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== 页面标题 ===== */
+.skills-header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.skills-subtitle {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.skills-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+}
+
+.skills-description {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--gray-500);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== 技能网格 ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== 技能分组卡片 ===== */
+.skill-group {
+  padding: var(--space-6);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.skill-group:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ===== 分组标题 ===== */
+.skill-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.skill-group-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: var(--text-xl);
+  background: var(--gradient-main);
+  background-size: 200% auto;
+  border-radius: var(--radius-lg);
+}
+
+.skill-group-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+/* ===== 技能列表 ===== */
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-name {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.skill-level {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ===== 进度条 ===== */
+.skill-bar-bg {
+  position: relative;
+  height: 8px;
+  background: var(--gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--gradient-main);
+  background-size: 200% auto;
+  border-radius: var(--radius-full);
+  animation: gradientFlow 4s ease infinite;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .skills {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .skill-group {
+    padding: var(--space-5);
+  }
+
+  .skill-group-header {
+    margin-bottom: var(--space-5);
+  }
+
+  .skill-group-icon {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-lg);
+  }
+
+  .skill-group-title {
+    font-size: var(--text-base);
+  }
+}

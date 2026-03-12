@@ -1,0 +1,27 @@
+.workbench {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.workbench-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.workbench-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.workbench-welcome {
+  margin: 24px 40px;
+}
+
+.workbench-content {
+  margin: 0 40px 24px;
+}

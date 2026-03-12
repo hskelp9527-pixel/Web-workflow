@@ -1,0 +1,192 @@
+/* ========================================
+   联系方式页面样式
+   ======================================== */
+
+.contact {
+  min-height: calc(100vh - 80px);
+  padding: var(--space-12) var(--space-4);
+}
+
+.contact-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== 页面标题 ===== */
+.contact-header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.contact-subtitle {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+}
+
+.contact-description {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--gray-500);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== 联系方式网格 ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== 联系方式卡片 ===== */
+.contact-card {
+  position: relative;
+  padding: var(--space-8);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.contact-card:hover {
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.contact-card-icon {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--space-4);
+}
+
+.contact-card-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: var(--space-2);
+}
+
+.contact-card-value {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: var(--space-2);
+  word-break: break-all;
+}
+
+.contact-card-description {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+  margin-bottom: var(--space-4);
+}
+
+.contact-card-action {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--gray-200);
+}
+
+.action-text {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--primary);
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.contact-card:hover .action-text {
+  transform: translateX(4px);
+  display: inline-block;
+}
+
+.action-text.copied {
+  color: var(--success);
+}
+
+/* ===== 底部信息 ===== */
+.contact-footer {
+  text-align: center;
+}
+
+.contact-info {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+}
+
+@media (min-width: 640px) {
+  .contact-info {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.info-icon {
+  font-size: var(--text-base);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 640px) {
+  .contact {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .contact-card {
+    padding: var(--space-6);
+  }
+
+  .contact-card-icon {
+    font-size: var(--text-3xl);
+  }
+
+  .contact-card-value {
+    font-size: var(--text-sm);
+  }
+}

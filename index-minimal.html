@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页 | Minimal</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* 单色系统 - 纯粹黑白 */
+      --black: #000000;
+      --white: #ffffff;
+      --gray-100: #f7f7f7;
+      --gray-200: #e5e5e5;
+      --gray-400: #a3a3a3;
+      --gray-600: #525252;
+      --gray-800: #262626;
+
+      /* 间距 */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-24: 6rem;
+
+      /* 边框 */
+      --border: 1px solid var(--black);
+      --border-light: 1px solid var(--gray-200);
+
+      /* 字体 */
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-sans: 'IBM Plex Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--black);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
+
+    /* 导航栏 */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: var(--border-light);
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: var(--space-16);
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray-600);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--black);
+    }
+
+    /* 页面 */
+    .page {
+      display: none;
+      padding: var(--space-24) 0;
+      min-height: calc(100vh - var(--space-16));
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 首页 */
+    .hero {
+      min-height: calc(100vh - var(--space-16) - var(--space-24) * 2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      margin-bottom: var(--space-8);
+      background: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero p {
+      color: var(--gray-600);
+      font-size: 1rem;
+      margin-bottom: var(--space-8);
+      max-width: 400px;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .link {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: var(--space-2) var(--space-4);
+      border: var(--border);
+      transition: all 150ms ease;
+    }
+
+    .link:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* 内容区 */
+    .section-title {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-2);
+      border-bottom: var(--border);
+    }
+
+    /* 卡片 */
+    .card {
+      padding: var(--space-6);
+      border: var(--border-light);
+      margin-bottom: var(--space-4);
+    }
+
+    .card h3 {
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+
+    .card p {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+    }
+
+    /* 时间线 */
+    .timeline {
+      border-left: var(--border);
+      padding-left: var(--space-6);
+      margin-left: var(--space-1);
+    }
+
+    .timeline-item {
+      padding-bottom: var(--space-8);
+      padding-left: var(--space-6);
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1px - var(--space-3));
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 50%;
+    }
+
+    .timeline-item h4 {
+      font-weight: 500;
+      margin-bottom: var(--space-1);
+    }
+
+    .timeline-item p {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+    }
+
+    /* 技能 */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+      margin-top: var(--space-12);
+    }
+
+    .skill h4 {
+      font-weight: 500;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-2);
+    }
+
+    .skill-bar {
+      height: 2px;
+      background: var(--gray-200);
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: var(--black);
+      width: 0;
+      transition: width 0.6s ease;
+    }
+
+    /* 项目 */
+    .project {
+      border: var(--border-light);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-4);
+    }
+
+    .project h3 {
+      font-weight: 500;
+    }
+
+    .project p {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .project-tags span {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      padding-right: var(--space-4);
+    }
+
+    /* 博客 */
+    .blog-item {
+      display: flex;
+      gap: var(--space-6);
+      padding: var(--space-6) 0;
+      border-bottom: var(--border-light);
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    .blog-item:hover {
+      padding-left: var(--space-2);
+    }
+
+    .blog-date {
+      color: var(--gray-600);
+      font-size: 0.75rem;
+      min-width: 100px;
+      padding-top: var(--space-1);
+    }
+
+    .blog-content h3 {
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+
+    .blog-content p {
+      color: var(--gray-600);
+      font-size: 0.875rem;
+    }
+
+    /* 表单 */
+    .form {
+      max-width: 500px;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-6);
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-2);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: var(--space-3);
+      border: var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      transition: border-color 150ms ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gray-400);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: var(--space-3);
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    button:hover {
+      background: var(--gray-600);
+    }
+
+    .social {
+      display: flex;
+      gap: var(--space-4);
+      margin-top: var(--space-12);
+    }
+
+    .social a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: all 150ms ease;
+    }
+
+    .social a:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: var(--space-4);
+      }
+
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-item {
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">PORTFOLIO</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active" onclick="navigate('home', event)">首页</a></li>
+        <li><a href="#about" onclick="navigate('about', event)">关于</a></li>
+        <li><a href="#projects" onclick="navigate('projects', event)">作品</a></li>
+        <li><a href="#blog" onclick="navigate('blog', event)">博客</a></li>
+        <li><a href="#contact" onclick="navigate('contact', event)">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- 首页 -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="avatar"></div>
+        <h1>开发者</h1>
+        <p>全栈工程师 / 设计师 / 开源爱好者</p>
+        <div class="contact-info">
+          <a href="mailto:hello@example.com" class="link">邮件</a>
+          <a href="#" class="link">GitHub</a>
+          <a href="#" class="link">Twitter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于页 -->
+    <section id="about" class="page">
+      <p class="section-title">关于</p>
+
+      <p style="max-width: 600px; color: var(--gray-600); margin-bottom: var(--space-12);">
+        我是一名开发者，专注于创建简洁优雅的数字产品。
+        相信好的设计应该是看不见的，让内容成为主角。
+        追求代码的简洁和界面的纯粹。
+      </p>
+
+      <p class="section-title">经历</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>高级前端工程师</h4>
+          <p>2022 - 至今</p>
+        </div>
+        <div class="timeline-item">
+          <h4>UI/UX 设计师</h4>
+          <p>2020 - 2022</p>
+        </div>
+      </div>
+
+      <p class="section-title" style="margin-top: var(--space-12);">技能</p>
+      <div class="skills">
+        <div class="skill">
+          <h4>JavaScript / TypeScript</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="90"></div>
+          </div>
+        </div>
+        <div class="skill">
+          <h4>React / Vue</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="85"></div>
+          </div>
+        </div>
+        <div class="skill">
+          <h4>Node.js</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="80"></div>
+          </div>
+        </div>
+        <div class="skill">
+          <h4>UI/UX Design</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="88"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品页 -->
+    <section id="projects" class="page">
+      <p class="section-title">作品</p>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>项目一</h3>
+        </div>
+        <p>一个创新的SaaS平台，帮助企业提高效率。</p>
+        <p class="project-tags">
+          <span>React</span>
+          <span>Node.js</span>
+        </p>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>项目二</h3>
+        </div>
+        <p>移动端电商应用，专注用户体验。</p>
+        <p class="project-tags">
+          <span>Vue</span>
+          <span>Flutter</span>
+        </p>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <h3>项目三</h3>
+        </div>
+        <p>数据可视化平台，实时数据分析展示。</p>
+        <p class="project-tags">
+          <span>D3.js</span>
+          <span>Python</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 博客页 -->
+    <section id="blog" class="page">
+      <p class="section-title">博客</p>
+
+      <div class="blog-item">
+        <div class="blog-date">2024-03-15</div>
+        <div class="blog-content">
+          <h3>深入理解React并发模式</h3>
+          <p>探索React 18的新特性...</p>
+        </div>
+      </div>
+
+      <div class="blog-item">
+        <div class="blog-date">2024-03-10</div>
+        <div class="blog-content">
+          <h3>TypeScript最佳实践</h3>
+          <p>分享我在大型项目中的经验...</p>
+        </div>
+      </div>
+
+      <div class="blog-item">
+        <div class="blog-date">2024-03-05</div>
+        <div class="blog-content">
+          <h3>UI设计趋势2024</h3>
+          <p>分析今年的设计趋势...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系页 -->
+    <section id="contact" class="page">
+      <p class="section-title">联系</p>
+
+      <form class="form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>姓名</label>
+          <input type="text" placeholder="您的姓名" required>
+        </div>
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" placeholder="您的邮箱" required>
+        </div>
+        <div class="form-group">
+          <label>消息</label>
+          <textarea placeholder="您想说的内容..." required></textarea>
+        </div>
+        <button type="submit">发送</button>
+      </form>
+
+      <div class="social">
+        <a href="#">G</a>
+        <a href="#">T</a>
+        <a href="#">L</a>
+        <a href="#">D</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function navigate(pageId, event) {
+      event.preventDefault();
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      const currentPage = document.querySelector('.page.active');
+      const newPage = document.getElementById(pageId);
+
+      currentPage.style.opacity = '0';
+
+      setTimeout(() => {
+        currentPage.classList.remove('active');
+        newPage.classList.add('active');
+        newPage.style.opacity = '1';
+
+        if (pageId === 'about') {
+          animateSkills();
+        }
+      }, 150);
+    }
+
+    function animateSkills() {
+      setTimeout(() => {
+        document.querySelectorAll('.skill-progress').forEach(bar => {
+          bar.style.width = bar.dataset.progress + '%';
+        });
+      }, 200);
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert('感谢您的留言！');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>

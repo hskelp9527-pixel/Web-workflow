@@ -1,0 +1,39 @@
+{
+  "eval_name": "full-dev-workflow",
+  "configuration": "baseline (without skill)",
+  "expectations": [
+    {
+      "text": "生成prd.md文档",
+      "passed": true,
+      "evidence": "prd.md已创建，包含产品需求、数据模型、业务规则、UI/UX要求和验收标准"
+    },
+    {
+      "text": "生成plan.md文档",
+      "passed": true,
+      "evidence": "plan.md已创建，包含技术栈、项目结构、开发时间线(7小时)和详细实现规格"
+    },
+    {
+      "text": "生成task.md文档",
+      "passed": true,
+      "evidence": "task.md已创建，包含按组件和功能组织的检查清单"
+    },
+    {
+      "text": "采用TDD模式",
+      "passed": false,
+      "evidence": "没有明确的TDD步骤和测试用例代码示例，只有基本的验收检查清单"
+    },
+    {
+      "text": "包含完整开发流程",
+      "passed": false,
+      "evidence": "缺少debug模式和任务状态跟踪流程"
+    },
+    {
+      "text": "登录注册流程完整",
+      "passed": true,
+      "evidence": "包含登录页和注册页的完整功能实现"
+    }
+  ],
+  "pass_rate": 0.667,
+  "total_tests": 6,
+  "passed_tests": 4
+}

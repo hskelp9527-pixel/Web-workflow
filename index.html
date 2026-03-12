@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --primary-dark: #4f46e5;
+      --accent: #f43f5e;
+      --bg-dark: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --gradient-main: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(217, 70, 239, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(244, 63, 94, 0.15) 0%, transparent 50%),
+        var(--bg-dark);
+      animation: bgShift 15s ease-in-out infinite;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(30deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gradient-main);
+      border-radius: 2px;
+    }
+
+    /* 页面容器 */
+    .page {
+      display: none;
+      padding-top: 100px;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 首页英雄区 */
+    .hero {
+      min-height: calc(100vh - 100px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+      }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: var(--gradient-main);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+      border-color: var(--primary);
+    }
+
+    /* 通用卡片样式 */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow:
+        0 20px 40px rgba(99, 102, 241, 0.3),
+        0 0 60px rgba(139, 92, 246, 0.2);
+    }
+
+    /* 标题样式 */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 关于页 */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: var(--gradient-main);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideIn 0.6s ease forwards;
+    }
+
+    .timeline-item:nth-child(odd) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-item:nth-child(odd) {
+      transform: translateX(30px);
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--gradient-main);
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+
+    .timeline-content {
+      flex: 1;
+      margin: 0 3rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .skill-item {
+      text-align: center;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: var(--gradient-main);
+      border-radius: 4px;
+      width: 0;
+      transition: width 1s ease-out;
+    }
+
+    /* 作品页 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      overflow: hidden;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 200px;
+      background: var(--gradient-main);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      padding: 0.25rem 0.75rem;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 20px;
+      font-size: 0.875rem;
+    }
+
+    /* 博客页 */
+    .blog-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .blog-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .blog-item:hover {
+      background: var(--bg-card);
+      transform: translateX(10px);
+    }
+
+    .blog-date {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      min-width: 100px;
+    }
+
+    .blog-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-content p {
+      color: var(--text-secondary);
+    }
+
+    /* 联系页 */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--gradient-main);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .social-link {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--gradient-main);
+      transform: translateY(-5px);
+    }
+
+    /* 页面切换动画 */
+    .page-enter {
+      animation: pageEnter 0.5s ease forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        flex-direction: column !important;
+        padding-left: 50px;
+      }
+
+      .timeline-dot {
+        left: 20px;
+      }
+
+      .timeline-content {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">Portfolio</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active" onclick="navigate('home', event)">首页</a></li>
+        <li><a href="#about" onclick="navigate('about', event)">关于</a></li>
+        <li><a href="#projects" onclick="navigate('projects', event)">作品</a></li>
+        <li><a href="#blog" onclick="navigate('blog', event)">博客</a></li>
+        <li><a href="#contact" onclick="navigate('contact', event)">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- 首页 -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="avatar-container">
+            <div class="avatar"></div>
+          </div>
+          <h1>你好，我是开发者</h1>
+          <p>全栈开发工程师 / UI设计师 / 创意编程爱好者</p>
+          <div class="contact-info">
+            <a href="mailto:hello@example.com" class="contact-link"></a>
+            <a href="#" class="contact-link">GitHub</a>
+            <a href="#" class="contact-link">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于页 -->
+    <section id="about" class="page">
+      <h2 class="section-title">关于我</h2>
+      <div class="glass-card" style="max-width: 800px; margin: 0 auto 3rem;">
+        <p style="color: var(--text-secondary); line-height: 1.8;">
+          我是一名充满激情的开发者，专注于创建优雅的用户体验和高质量的代码。
+          拥有5年以上的开发经验，擅长前端开发、UI设计和后端架构。
+          相信好的设计不仅仅是外观，更是如何解决问题。
+        </p>
+      </div>
+
+      <h3 style="text-align: center; margin-bottom: 2rem; font-family: var(--font-display);">经历</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h4 style="font-family: var(--font-display); margin-bottom: 0.5rem;">高级前端工程师</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">某科技公司 | 2022 - 至今</p>
+            <p style="color: var(--text-secondary);">负责公司核心产品的前端架构设计和开发</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <h4 style="font-family: var(--font-display); margin-bottom: 0.5rem;">UI/UX 设计师</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">创意设计工作室 | 2020 - 2022</p>
+            <p style="color: var(--text-secondary);">负责多个项目的界面设计和用户体验优化</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="text-align: center; margin: 3rem 0 2rem; font-family: var(--font-display);">技能</h3>
+      <div class="skills-grid">
+        <div class="skill-item glass-card">
+          <h4 style="font-family: var(--font-display);">JavaScript / TypeScript</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="90"></div>
+          </div>
+        </div>
+        <div class="skill-item glass-card">
+          <h4 style="font-family: var(--font-display);">React / Vue</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="85"></div>
+          </div>
+        </div>
+        <div class="skill-item glass-card">
+          <h4 style="font-family: var(--font-display);">Node.js</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="80"></div>
+          </div>
+        </div>
+        <div class="skill-item glass-card">
+          <h4 style="font-family: var(--font-display);">UI/UX Design</h4>
+          <div class="skill-bar">
+            <div class="skill-progress" data-progress="88"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品页 -->
+    <section id="projects" class="page">
+      <h2 class="section-title">我的作品</h2>
+      <div class="projects-grid">
+        <div class="glass-card project-card">
+          <div class="project-image"></div>
+          <h3>项目一</h3>
+          <p>一个创新的SaaS平台，帮助企业提高效率</p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+          </div>
+        </div>
+        <div class="glass-card project-card">
+          <div class="project-image"></div>
+          <h3>项目二</h3>
+          <p>移动端电商应用，专注用户体验</p>
+          <div class="project-tags">
+            <span class="tag">Vue</span>
+            <span class="tag">Flutter</span>
+          </div>
+        </div>
+        <div class="glass-card project-card">
+          <div class="project-image"></div>
+          <h3>项目三</h3>
+          <p>数据可视化平台，实时数据分析</p>
+          <div class="project-tags">
+            <span class="tag">D3.js</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 博客页 -->
+    <section id="blog" class="page">
+      <h2 class="section-title">博客文章</h2>
+      <div class="blog-list">
+        <div class="blog-item glass-card">
+          <div class="blog-date">2024-03-15</div>
+          <div class="blog-content">
+            <h3>深入理解React并发模式</h3>
+            <p>探索React 18的新特性，如何提升应用性能...</p>
+          </div>
+        </div>
+        <div class="blog-item glass-card">
+          <div class="blog-date">2024-03-10</div>
+          <div class="blog-content">
+            <h3>TypeScript最佳实践</h3>
+            <p>分享我在大型项目中使用TypeScript的经验...</p>
+          </div>
+        </div>
+        <div class="blog-item glass-card">
+          <div class="blog-date">2024-03-05</div>
+          <div class="blog-content">
+            <h3>UI设计趋势2024</h3>
+            <p>分析今年最流行的设计趋势和未来方向...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系页 -->
+    <section id="contact" class="page">
+      <h2 class="section-title">联系我</h2>
+      <form class="contact-form glass-card" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>姓名</label>
+          <input type="text" placeholder="请输入您的姓名" required>
+        </div>
+        <div class="form-group">
+          <label>邮箱</label>
+          <input type="email" placeholder="请输入您的邮箱" required>
+        </div>
+        <div class="form-group">
+          <label>消息</label>
+          <textarea placeholder="请输入您想说的内容..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">发送消息</button>
+      </form>
+      <div class="social-links">
+        <a href="#" class="social-link">G</a>
+        <a href="#" class="social-link">T</a>
+        <a href="#" class="social-link">L</a>
+        <a href="#" class="social-link">D</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 页面导航
+    function navigate(pageId, event) {
+      event.preventDefault();
+
+      // 更新导航状态
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // 页面切换动画
+      const currentPage = document.querySelector('.page.active');
+      const newPage = document.getElementById(pageId);
+
+      currentPage.style.opacity = '0';
+      currentPage.style.transform = 'translateX(-30px)';
+
+      setTimeout(() => {
+        currentPage.classList.remove('active');
+        newPage.classList.add('active');
+        newPage.style.opacity = '0';
+        newPage.style.transform = 'translateX(30px)';
+
+        requestAnimationFrame(() => {
+          newPage.style.transition = 'all 0.4s ease';
+          newPage.style.opacity = '1';
+          newPage.style.transform = 'translateX(0)';
+
+          // 触发技能条动画
+          if (pageId === 'about') {
+            animateSkills();
+          }
+        });
+      }, 300);
+    }
+
+    // 技能条动画
+    function animateSkills() {
+      setTimeout(() => {
+        document.querySelectorAll('.skill-progress').forEach(bar => {
+          const progress = bar.dataset.progress;
+          bar.style.width = progress + '%';
+        });
+      }, 300);
+    }
+
+    // 表单提交
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert('感谢您的留言！我会尽快回复。');
+      event.target.reset();
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      // 页面加载动画
+      document.querySelectorAll('.page.active .hero-content > *').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          el.style.transition = 'all 0.6s ease';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, i * 150);
+      });
+    });
+  </script>
+</body>
+</html>

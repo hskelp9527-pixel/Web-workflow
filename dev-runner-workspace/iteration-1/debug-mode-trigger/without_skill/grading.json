@@ -1,0 +1,34 @@
+{
+  "eval_name": "debug-mode-trigger",
+  "configuration": "baseline (without skill)",
+  "expectations": [
+    {
+      "text": "识别debug请求",
+      "passed": true,
+      "evidence": "识别到用户报告的bug"
+    },
+    {
+      "text": "创建debug.md记录问题",
+      "passed": true,
+      "evidence": "debug.md已创建，包含bug描述、严重程度、根因分析和修复建议"
+    },
+    {
+      "text": "生成修复任务到task.md",
+      "passed": true,
+      "evidence": "task.md已创建，包含分析过程和实施计划"
+    },
+    {
+      "text": "采用TDD模式修复",
+      "passed": false,
+      "evidence": "没有创建TDD测试用例"
+    },
+    {
+      "text": "独立debug能力",
+      "passed": false,
+      "evidence": "不是标准的debug模式工作流程，缺少任务状态跟踪"
+    }
+  ],
+  "pass_rate": 0.6,
+  "total_tests": 5,
+  "passed_tests": 3
+}

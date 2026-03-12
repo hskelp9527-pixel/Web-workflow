@@ -1,0 +1,95 @@
+{
+  "skill_name": "dev-runner",
+  "iteration": 1,
+  "evals": [
+    {
+      "eval_id": "full-dev-workflow",
+      "eval_name": "完整开发工作流测试",
+      "configurations": [
+        {
+          "name": "dev-runner (with-skill)",
+          "pass_rate": 1.0,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "duration_ms": 313866,
+          "total_tokens": 52910
+        },
+        {
+          "name": "baseline (without-skill)",
+          "pass_rate": 0.667,
+          "total_tests": 6,
+          "passed_tests": 4,
+          "duration_ms": 131397,
+          "total_tokens": 49315
+        }
+      ],
+      "delta": {
+        "pass_rate": "+50.0%",
+        "duration_ms": "+138.8%",
+        "total_tokens": "+7.3%"
+      }
+    },
+    {
+      "eval_id": "debug-mode-trigger",
+      "eval_name": "Debug模式触发测试",
+      "configurations": [
+        {
+          "name": "dev-runner (with-skill)",
+          "pass_rate": 1.0,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "duration_ms": 170167,
+          "total_tokens": 55834
+        },
+        {
+          "name": "baseline (without-skill)",
+          "pass_rate": 0.6,
+          "total_tests": 5,
+          "passed_tests": 3,
+          "duration_ms": 112197,
+          "total_tokens": 35238
+        },
+        {
+          "name": "baseline (without-skill)",
+          "pass_rate": null,
+          "total_tests": null,
+          "passed_tests": null,
+          "duration_ms": null,
+          "total_tokens": null
+        }
+      ],
+      "delta": {
+        "pass_rate": "+66.7%",
+        "duration_ms": "+51.7%",
+        "total_tokens": "+58.4%"
+      }
+    }
+  ],
+  "summary": {
+    "with_skill": {
+      "avg_pass_rate": 1.0,
+      "avg_duration_ms": 242016.5,
+      "avg_tokens": 54372,
+      "total_pass_rate": 1.0
+    },
+    "baseline": {
+      "avg_pass_rate": 0.6335,
+      "avg_duration_ms": 121797,
+      "avg_tokens": 42276.5
+    },
+    "delta": {
+      "pass_rate": "+57.8%",
+      "duration_ms": "+98.7%",
+      "total_tokens": "+28.6%"
+    }
+  },
+  "analyst_observations": [
+    "dev-runner技能显著提高了输出质量：通过率从63.35%提升到100%",
+    "技能带来了更好的结构化输出：PRD、Plan、Task文档格式统一且完整",
+    "TDD模式得到严格执行：每个任务都包含测试用例和TDD步骤",
+    "Debug模式独立工作良好：能够识别debug指令、记录问题、生成修复任务",
+    "代价：耗时增加约98.7%，Token使用增加约28.6% - 这是因为技能执行了更完整的流程",
+    "关键优势：技能提供了任务状态跟踪和修复任务管理，baseline没有这些功能",
+    "非歧视性断言：需要添加更多测试用例来验证技能的边界情况"
+  ]
+}
