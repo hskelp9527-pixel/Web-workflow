@@ -1,0 +1,19 @@
+{
+  "skill_name": "dev-runner",
+  "evals": [
+    {
+      "id": 1,
+      "name": "full-dev-workflow",
+      "prompt": "开始开发登录注册功能。登录页：输入用户名密码点击登录，密码正确跳转医生端工作台，密码错误弹窗提醒。记住我保存到浏览器。注册账号跳转注册页。注册页：用户名字母数字最少8位，密码不少于6位，姓名职位医院必填，简介选填。立即注册成功后跳转登录页，立即登录跳转登录页。用mock存储。",
+      "expected_output": "应该生成prd.md、plan.md、task.md三个文件，采用TDD模式拆解开发任务，包含登录页和注册页的完整开发流程",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "debug-mode-trigger",
+      "prompt": "进入debug模式。我发现登录功能有问题：密码错误时没有弹窗提醒，直接跳转到了工作台。需要修复这个bug。",
+      "expected_output": "应该触发debug模式，读取项目文件，创建debug.md记录问题，生成修复任务到task.md",
+      "files": []
+    }
+  ]
+}

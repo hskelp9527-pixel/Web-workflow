@@ -1,0 +1,167 @@
+{
+  "skill_name": "requirement-deepen",
+  "evals": [
+    {
+      "id": 1,
+      "name": "模糊需求-做个网站",
+      "prompt": "做个网站",
+      "expected_output": "应该进行多轮问询，首先询问项目类型（个人网站/企业官网/电商平台/SaaS/移动应用/后台管理/小程序），然后根据用户回答继续深入询问核心目的、目标用户、核心功能、设计风格、技术要求等。最终生成结构化的requirements.md文档。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "进行了项目类型问询",
+          "type": "contains",
+          "check": "output",
+          "value": "什么类型的项目",
+          "explanation": "应该询问用户项目类型"
+        },
+        {
+          "name": "询问了核心目的",
+          "type": "contains",
+          "check": "output",
+          "value": "主要目的是",
+          "explanation": "应该询问项目核心目的"
+        },
+        {
+          "name": "生成了requirements.md",
+          "type": "file_exists",
+          "path": "requirements.md",
+          "explanation": "应该输出requirements.md文件"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "中等需求-个人作品集",
+      "prompt": "做一个个人作品集网站，展示我的UI设计作品，要有作品画廊、关于我、联系方式，风格要简约现代",
+      "expected_output": "需求较完整但缺少细节，应该补充询问：作品类型细节（UI/UX/插画等）、作品展示交互方式（点击放大/详情页/弹窗等）、是否需要筛选分类功能。然后生成需求总结并确认。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "询问了作品类型",
+          "type": "contains",
+          "check": "output",
+          "value": "作品类型",
+          "explanation": "应该深入询问作品类型"
+        },
+        {
+          "name": "询问了交互方式",
+          "type": "contains",
+          "check": "output",
+          "value": "交互",
+          "explanation": "应该询问展示交互方式"
+        },
+        {
+          "name": "生成了需求总结",
+          "type": "contains",
+          "check": "output",
+          "value": "需求总结",
+          "explanation": "应该生成需求总结"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "明确需求-直接生成文档",
+      "prompt": "开发一个个人门户网站，包含：首页(个人简介头像联系方式)、关于页(背景经历技能)、作品页(项目展示)、博客页(文章列表)、联系页(表单社交)。要求现代简约风格，有交互动画效果，单页应用架构",
+      "expected_output": "需求已经明确包含所有5个维度（项目类型、核心功能、目标用户、风格偏好、技术要求），应该跳过问询直接生成结构化的requirements.md文档。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "跳过了问询",
+          "type": "not_contains",
+          "check": "output",
+          "value": "请",
+          "explanation": "明确需求不需要问询"
+        },
+        {
+          "name": "生成了requirements.md",
+          "type": "file_exists",
+          "path": "requirements.md",
+          "explanation": "应该输出requirements.md文件"
+        },
+        {
+          "name": "包含项目概述",
+          "type": "contains",
+          "check": "requirements.md",
+          "value": "项目概述",
+          "explanation": "文档应包含项目概述部分"
+        },
+        {
+          "name": "包含功能需求",
+          "type": "contains",
+          "check": "requirements.md",
+          "value": "功能需求",
+          "explanation": "文档应包含功能需求部分"
+        },
+        {
+          "name": "包含设计需求",
+          "type": "contains",
+          "check": "requirements.md",
+          "value": "设计需求",
+          "explanation": "文档应包含设计需求部分"
+        },
+        {
+          "name": "包含技术需求",
+          "type": "contains",
+          "check": "requirements.md",
+          "value": "技术需求",
+          "explanation": "文档应包含技术需求部分"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "极简需求-开发APP",
+      "prompt": "帮我开发一个APP",
+      "expected_output": "需求非常模糊，应该进行多轮问询：APP类型、核心功能、目标用户、平台选择（iOS/Android/跨平台）、设计风格等。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "询问了平台选择",
+          "type": "contains",
+          "check": "output",
+          "value": "平台",
+          "explanation": "应该询问APP平台"
+        },
+        {
+          "name": "询问了核心功能",
+          "type": "contains",
+          "check": "output",
+          "value": "功能",
+          "explanation": "应该询问核心功能"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "电商项目需求",
+      "prompt": "做一个电商平台卖衣服",
+      "expected_output": "应该深入询问：目标用户群体、商品类型（服装类别/男装女装/童装）、核心功能（购物车/支付/订单管理/用户中心）、设计风格偏好、是否需要库存管理、物流对接等。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "询问了商品类型",
+          "type": "contains",
+          "check": "output",
+          "value": "服装",
+          "explanation": "应该询问商品类型"
+        },
+        {
+          "name": "询问了支付功能",
+          "type": "contains",
+          "check": "output",
+          "value": "支付",
+          "explanation": "应该询问支付功能"
+        },
+        {
+          "name": "询问了用户群体",
+          "type": "contains",
+          "check": "output",
+          "value": "用户",
+          "explanation": "应该询问目标用户"
+        }
+      ]
+    }
+  ]
+}
